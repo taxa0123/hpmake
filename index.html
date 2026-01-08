@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI×Human Web Studio | 経営者のための次世代Web戦略</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 信頼を象徴する深いネイビーと、品格のあるシャンパンゴールド */
+            --navy: #001a41;
+            --gold: #b39151;
+            --gold-light: #d4bc8d;
+            --white: #ffffff;
+            --off-white: #fcfcfc;
+            --text: #1a1a1a;
+            --text-light: #666666;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Noto Sans JP', sans-serif; 
+            color: var(--text); 
+            line-height: 1.8; 
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            text-wrap: pretty;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Noto Serif JP', serif; letter-spacing: 0.05em; }
+        
+        /* 2026 Fluid Typography: 画面サイズに合わせて黄金比で文字サイズが変化 */
+        h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.3; }
+        h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.4; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .inner-1000 { max-width: 1000px; margin: 0 auto; }
+        .section-padding { padding: clamp(5rem, 10vw, 10rem) 0; }
+
+        /* UI Components */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 50px;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            border-radius: 2px;
+            transition: all 0.5s var(--ease);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--navy);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.6s;
+        }
+        .btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(179, 145, 81, 0.2);
+        }
+        .btn:hover::before { left: 100%; }
+
+        /* Header - Minimal & Sophisticated */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 25px 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: 0.4s var(--ease);
+        }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--navy); letter-spacing: 0.15em; }
+
+        /* Hero Section */
+        .hero { 
+            padding: 220px 0 120px;
+            background: radial-gradient(circle at 70% 30%, #f9f6f0 0%, #fff 100%);
+            overflow: hidden;
+        }
+        .hero-label { 
+            display: block; font-weight: 700; color: var(--gold); 
+            margin-bottom: 20px; letter-spacing: 0.2em; font-size: 0.9rem;
+        }
+        .hero .lead { font-size: 1.3rem; color: var(--text-light); margin: 40px 0; font-weight: 300; }
+        .hero-img-box { margin-top: 80px; position: relative; }
+        .hero-image { 
+            width: 100%; height: auto; border-radius: 4px; 
+            box-shadow: 0 60px 120px rgba(0,0,0,0.1); 
+            aspect-ratio: 16 / 9; object-fit: cover;
+        }
+
+        /* Agitation (Problem) - Dark & Strong */
+        .agitation { background: var(--navy); color: var(--white); }
+        .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 60px; }
+        .problem-item { 
+            padding: 40px; border: 1px solid rgba(255,255,255,0.1); 
+            background: rgba(255,255,255,0.02); transition: 0.3s;
+        }
+        .problem-item:hover { border-color: var(--gold); background: rgba(255,255,255,0.05); }
+        .problem-item p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* FABE (Solution) - Clean Side by Side */
+        .fabe-row { 
+            display: flex; align-items: center; gap: 100px; margin-bottom: 120px; 
+        }
+        .fabe-row:nth-child(even) { flex-direction: row-reverse; }
+        .fabe-text { flex: 1; }
+        .fabe-img { flex: 1; position: relative; }
+        .fabe-img img { width: 100%; border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+        .benefit-tag { color: var(--gold); font-weight: 900; font-size: 0.85rem; display: block; margin-bottom: 15px; }
+        .fabe-text h3 { margin-bottom: 25px; color: var(--navy); }
+
+        /* Comparison Table - Professional */
+        .table-container { margin-top: 60px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 900px; background: #fff; }
+        th, td { padding: 30px; border-bottom: 1px solid #eee; text-align: center; }
+        th { background: var(--off-white); font-weight: 700; color: var(--navy); }
+        .recommend-col { background: rgba(179,145,81,0.03); font-weight: 700; border-left: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+        /* CTA Section */
+        .final-cta { background: var(--off-white); }
+        .cta-card { 
+            background: var(--white); padding: 80px; border-radius: 4px; 
+            box-shadow: 0 40px 100px rgba(0,0,0,0.05); text-align: center;
+        }
+
+        /* 2026 Scroll Animation - Subtle & Elegant */
+        [data-scroll] { opacity: 0; transform: translateY(40px); transition: 1.2s var(--ease); }
+        [data-scroll].in-view { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .fabe-row, .fabe-row:nth-child(even) { flex-direction: column; gap: 40px; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .cta-card { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-flex">
+        <div class="logo">NEXTGEN WEB STUDIO</div>
+        <a href="#contact" class="btn" style="padding: 12px 30px; font-size: 0.9rem;">無料相談を予約</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container center">
+            <span class="hero-label" data-scroll>PRODUCING THE FUTURE WITH AI × HUMAN</span>
+            <h1 data-scroll>そのWebサイトは、<br>御社の<span style="color:var(--gold)">「最強の営業部長」</span>になりますか？</h1>
+            <p class="lead inner-1000" data-scroll>AIの圧倒的な解析速度と、熟練デザイナーの美意識を融合。<br>私たちは「ただ作る」のではなく、「売れる仕組み」を最短期間で構築します。</p>
+            <div data-scroll>
+                <a href="#contact" class="btn">成功へのロードマップを無料で受け取る</a>
+            </div>
+            <div class="hero-img-box" data-scroll>
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Executive Office" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <section class="agitation section-padding">
+        <div class="container">
+            <h2 class="center" data-scroll>多くの経営者様が抱える、<br>Web制作への「拭えない不信感」。</h2>
+            <div class="problem-grid">
+                <div class="problem-item" data-scroll>
+                    <p>数百万の費用をかけたが、公開後に一本の問い合わせも来ない。</p>
+                </div>
+                <div class="problem-item" data-scroll>
+                    <p>制作に3ヶ月以上かかり、公開する頃には市場の流行が変わっている。</p>
+                </div>
+                <div class="problem-item" data-scroll>
+                    <p>「おしゃれ」なだけで、自社の強みが全く伝わっていない。</p>
+                </div>
+                <div class="problem-item" data-scroll>
+                    <p>更新のたびに追加費用を請求され、コストばかりが膨らんでいく。</p>
+                </div>
+            </div>
+            <p class="center" style="margin-top:80px; font-size: 1.4rem; color: var(--gold); font-weight: 700;" data-scroll>
+                原因は、制作会社の「スピード不足」と「データに基づかない主観的な設計」にあります。
+            </p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="fabe-row" data-scroll>
+                <div class="fabe-text">
+                    <span class="benefit-tag">BENEFIT: 機会損失をゼロへ</span>
+                    <h3>「着想から公開まで最短3日間」<br>競合が悩む間に、市場を独占する。</h3>
+                    <p>独自開発のAIエンジンが、市場調査と構成案の構築をわずか数時間で完了。従来の制作会社が1ヶ月かけていたプロセスを圧縮し、御社の情熱が冷める前に「動くサイト」を提供します。</p>
+                </div>
+                <div class="fabe-img">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Analysis">
+                </div>
+            </div>
+
+            <div class="fabe-row" data-scroll>
+                <div class="fabe-text">
+                    <span class="benefit-tag">BENEFIT: 投資対効果の最大化</span>
+                    <h3>「100万サイトの成功DNAを解析」<br>勘ではなく、科学で売る。</h3>
+                    <p>AIが全世界の成約データをリアルタイムで分析。ユーザーの視線誘導、ボタンの配置、色彩心理をデータに基づいて最適化。公開初日から「勝てる」サイトを構築します。</p>
+                </div>
+                <div class="fabe-img">
+                    <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&w=800&q=80" alt="Data">
+                </div>
+            </div>
+
+            <div class="fabe-row" data-scroll>
+                <div class="fabe-text">
+                    <span class="benefit-tag">BENEFIT: ブランド価値の向上</span>
+                    <h3>「最後は必ず、プロの審美眼」<br>AIには描けない、御社の『魂』を。</h3>
+                    <p>AIが作った骨組みに、経験豊富な日本人のクリエイティブディレクターが命を吹き込みます。細かなニュアンス、信頼感。この「仕上げ」こそが、高単価成約の鍵となります。</p>
+                </div>
+                <div class="fabe-img">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Craftsmanship">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--off-white);">
+        <div class="container">
+            <h2 class="center" data-scroll>なぜ、これほどまでの差が出るのか。</h2>
+            <div class="table-container" data-scroll>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>一般的な制作会社</th>
+                            <th class="recommend-col">当社（AI×Human）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>平均納期</td>
+                            <td>3ヶ月 ? 6ヶ月</td>
+                            <td class="recommend-col">3日間 ? 10日間</td>
+                        </tr>
+                        <tr>
+                            <td>市場分析</td>
+                            <td>ディレクターの主観</td>
+                            <td class="recommend-col">100万サイトのAIデータ解析</td>
+                        </tr>
+                        <tr>
+                            <td>初期費用</td>
+                            <td>100万円 ? 300万円</td>
+                            <td class="recommend-col">AI活用により 1/3 以下へ</td>
+                        </tr>
+                        <tr>
+                            <td>保守費用</td>
+                            <td>月額固定 3万円?</td>
+                            <td class="recommend-col">原則不要（自社更新可能）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="final-cta section-padding">
+        <div class="container">
+            <div class="cta-card animate-in" data-scroll>
+                <span style="color: var(--gold); font-weight: 900; letter-spacing: 0.3em;">FINAL OPPORTUNITY</span>
+                <h2 style="margin: 30px 0;">制作ではなく、<br>「ビジネスの勝利」を買いませんか？</h2>
+                <p style="color: var(--text-light); margin-bottom: 50px;">
+                    現在、AIエンジンのリソースとディレクターの品質維持のため、<br>
+                    <strong>毎月限定3社様</strong>のみの受付とさせていただいております。
+                </p>
+                <form style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <div style="margin-bottom: 25px;">
+                        <label style="font-weight: 700; font-size: 0.9rem;">会社名 / お名前</label>
+                        <input type="text" style="width:100%; padding:18px; border:1px solid #ddd; border-radius:2px; margin-top:10px;">
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <label style="font-weight: 700; font-size: 0.9rem;">メールアドレス</label>
+                        <input type="email" style="width:100%; padding:18px; border:1px solid #ddd; border-radius:2px; margin-top:10px;">
+                    </div>
+                    <button type="submit" class="btn" style="width:100%; border: none;">無料でAI診断＆個別相談に申し込む</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer style="padding: 80px 0; border-top: 1px solid #eee; text-align: center;">
+    <div class="container">
+        <p class="logo" style="margin-bottom: 20px;">NEXTGEN WEB STUDIO</p>
+        <p style="font-size: 0.8rem; color: var(--text-light);">&copy; 2026 AI×Human Web Studio. Professional Excellence.</p>
+    </div>
+</footer>
+
+<script>
+    // 2026 Intersection Observer for smooth reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-scroll]').forEach(el => observer.observe(el));
+
+    // Sticky Header Effect
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 100) {
+            header.style.padding = '15px 0';
+            header.style.background = 'rgba(255, 255, 255, 0.95)';
+        } else {
+            header.style.padding = '25px 0';
+            header.style.background = 'rgba(255, 255, 255, 0.8)';
+        }
+    });
+</script>
+
+</body>
+</html>
